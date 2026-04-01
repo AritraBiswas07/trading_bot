@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binance Futures Bot | Panel</title>
+    <meta name="description" content="A dynamic lightweight UI for placing Binance Futures testnet orders.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="blob shape-1"></div>
+    <div class="blob shape-2"></div>
+    
+    <main class="container glassmorphism">
+        <header>
+            <div class="brand">
+                <div class="status-indicator"></div>
+                <h1>Binance Testnet Bot <span>V2</span></h1>
+            </div>
+            <p>Execute advanced market logic seamlessly.</p>
+        </header>
+
+        <form id="tradeForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="symbol">Symbol</label>
+                    <input type="text" id="symbol" name="symbol" value="BTCUSDT" required autofocus>
+                </div>
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" step="0.001" id="quantity" name="quantity" placeholder="0.01" required>
+                </div>
+            </div>
+
+            <div class="form-group side-selector">
+                <input type="radio" id="buy" name="side" value="BUY" checked>
+                <label for="buy" class="buy-label">BUY / LONG</label>
+                
+                <input type="radio" id="sell" name="side" value="SELL">
+                <label for="sell" class="sell-label">SELL / SHORT</label>
+            </div>
+            
+            <div class="form-group">
+                <label for="order_type">Order Type</label>
+                <select id="order_type" name="order_type">
+                    <option value="MARKET" selected>Market</option>
+                    <option value="LIMIT">Limit</option>
+                    <option value="STOP">Stop-Limit</option>
+                    <option value="STOP_MARKET">Stop Market</option>
+                </select>
+            </div>
+
+            <div class="form-row conditional-fields" id="priceRow" style="display: none;">
+                <div class="form-group" id="priceGroup" style="display: none;">
+                    <label for="price">Limit Price (USDT)</label>
+                    <input type="number" step="0.01" id="price" name="price" placeholder="68000">
+                </div>
+                <div class="form-group" id="stopPriceGroup" style="display: none;">
+                    <label for="stop_price">Stop Price / Trigger (USDT)</label>
+                    <input type="number" step="0.01" id="stop_price" name="stop_price" placeholder="trigger price">
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn">
+                <span class="btn-text">DEPLOY ORDER</span>
+                <span class="spinner" style="display:none;"></span>
+            </button>
+        </form>
+
+        <div id="toast" class="toast hidden">
+            <div class="toast-content" id="toastMessage"></div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

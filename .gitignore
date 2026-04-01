@@ -1,0 +1,9 @@
+.env
+*.log
+out.txt
+__pycache__/
+*.py[cod]
+*$py.class
+out.txt
+.vscode/
+.idea/
